@@ -19,8 +19,8 @@ let
     ;
 
   terminalOpenExec = terminal;
-  terminalCommandExec = "${terminal} -e";
-  terminalRebuildExec = "${terminal} --class rebuild -e rebuild";
+  terminalCommandExec = terminal;
+  terminalRebuildExec = "${terminal} --class rebuild rebuild";
 
   editorCommand =
     if builtins.elem editor [ "nixvim" "neovim" "nvchad" ] then "nvim"
