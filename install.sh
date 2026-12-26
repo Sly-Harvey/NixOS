@@ -189,7 +189,7 @@ create_new_host() {
     return 1
   }
 
-  # Remove old hardware config
+  # Hardware is machine-specific. Never inherit it from the template host.
   rm -f "./hosts/$new_name/hardware-configuration.nix"
 
   # Update hostname in the new host's variables.nix if it exists
@@ -212,8 +212,6 @@ add_host_to_flake() {
     return 0
   fi
 
-  # Find the nixosConfigurations section and add the new host
-  # This uses awk to insert the new host line after the opening brace
   awk -v host="$host_name" '
     /nixosConfigurations = {/ {
       print
@@ -249,10 +247,8 @@ while true; do
   host_choice=${host_choice:-1}
 
   if [[ "$host_choice" == "n" ]] || [[ "$host_choice" == "N" ]]; then
-    # Create new host
     read -p "Enter name for new host: " new_host_name
 
-    # Validate host name (alphanumeric, hyphens, and underscores only)
     if [[ ! "$new_host_name" =~ ^[a-zA-Z0-9_-]+$ ]]; then
       error "Invalid host name. Use only letters, numbers, hyphens, and underscores."
       continue
@@ -271,15 +267,12 @@ while true; do
 
       if create_new_host "$new_host_name" "$template_host"; then
         selected_host="$new_host_name"
-
-        # Add host to flake.nix
         add_host_to_flake "$selected_host"
         break
       fi
     else
-      error "Invalid template choice"
+      error "Invalid choice. Please try again."
     fi
-
   elif [[ "$host_choice" =~ ^[0-9]+$ ]] && [ "$host_choice" -ge 1 ] && [ "$host_choice" -le ${#available_hosts[@]} ]; then
     selected_host="${available_hosts[$((host_choice - 1))]}"
     break
@@ -290,32 +283,32 @@ done
 
 info "Using host: $selected_host"
 
-# Select GPU Drivers
 choose_drivers "$selected_host" || exit 1
 
-# Replace username variable in variables.nix with $USER
 sed -i -e "s/username = .*;/username = \"$currentUser\";/" "./hosts/$selected_host/variables.nix"
 
-# Ask if user wants to edit variables.nix
 read -p "Edit variables.nix for host: $selected_host? (Y/n): " edit_vars
 if [[ ! "$edit_vars" =~ ^[nN]$ ]]; then
-  open_variables $selected_host
+  open_variables "$selected_host"
 fi
 
-# Generate Hardware Configuration
-info "Generating hardware configuration..."
-if [ -f "/etc/nixos/hardware-configuration.nix" ]; then
-  sudo cp "/etc/nixos/hardware-configuration.nix" "./hosts/$selected_host/hardware-configuration.nix"
-else
-  sudo nixos-generate-config --show-hardware-config | sudo tee "./hosts/$selected_host/hardware-configuration.nix" >/dev/null
+# Always detect hardware on this machine. Do not copy a possibly stale file from /etc/nixos.
+info "Generating hardware configuration for host '$selected_host'..."
+hardware_tmp="$(mktemp)"
+if ! sudo nixos-generate-config --show-hardware-config | sudo tee "$hardware_tmp" >/dev/null; then
+  sudo rm -f "$hardware_tmp"
+  error "Failed to generate hardware configuration for this machine."
+  exit 1
 fi
+sudo chown "$currentUser:$(id -gn "$currentUser")" "$hardware_tmp"
+mv "$hardware_tmp" "./hosts/$selected_host/hardware-configuration.nix" || {
+  error "Failed to install generated hardware configuration."
+  exit 1
+}
 
-# The installer runs as root, but the canonical Git checkout must remain user-owned.
 chown -R "$currentUser:$(id -gn "$currentUser")" "$RICE_SOURCE/hosts/$selected_host"
 chown "$currentUser:$(id -gn "$currentUser")" "$RICE_SOURCE/flake.nix"
 
-# Deploy the edited host configuration before building from the single canonical path.
-# /etc/nixos must not retain stale Git metadata from older installations.
 sudo rm -rf /etc/nixos/.git
 RSYNC=(rsync)
 if ! command -v rsync >/dev/null 2>&1; then
@@ -325,7 +318,6 @@ sudo mkdir -p /etc/nixos
 sudo "${RSYNC[@]}" -a --delete --exclude='/.git' --exclude='/.git/**' \
  "$RICE_SOURCE/" /etc/nixos/
 
-# Build the new configuration from /etc/nixos; Git metadata stays in ~/rice.
 info "Building NixOS configuration for host: $selected_host"
 printf '%s\n' "$selected_host" | sudo tee /etc/nixos/.rice-host >/dev/null
 sudo install -Dm755 "$RICE_SOURCE/scripts/rice-sync" /usr/local/bin/rice-sync
@@ -344,9 +336,7 @@ if [ $? -eq 0 ]; then
   fi
   echo
   success
-# else
-#   echo
-#   failed
+else
+  error "NixOS rebuild failed."
+  exit 1
 fi
-
-# Do not recursively change ownership or permissions of the installed configuration.
