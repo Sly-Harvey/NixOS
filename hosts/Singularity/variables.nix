@@ -13,7 +13,7 @@
   hyprlockWallpaper = "kurzgesagt-galaxies.webp";
 
   # Default Applications
-  terminal = "wezterm"; # wezterm, ghostty, kitty, alacritty
+  terminal = "ghostty"; # wezterm, ghostty, kitty, alacritty
   editor = "nixvim"; # nixvim, zed, vscode, helix, doom-emacs, nvchad, neovim
   browser = "zen-beta"; # librewolf, zen-beta, firefox, floorp
   fileManager = "nemo"; # nemo, thunar, superfile, yazi, lf
