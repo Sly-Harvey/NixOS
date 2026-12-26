@@ -55,14 +55,14 @@ pkgs.writeShellScriptBin "launcher" ''
 
     rofi -show filebrowser -theme-str "$r_override" -theme "$rofi_theme"
     ;;
-  tmux)
-    rofi_theme="''${XDG_CONFIG_HOME:-$HOME/.config}/rofi/launchers/type-4/style-4.rasi"
-    r_override="entry{placeholder:'Search Tmux Sessions...';}listview{lines:15;}"
+  zellij)
+    rofi_theme="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/launchers/type-4/style-4.rasi"
+    r_override="entry{placeholder:'Search Zellij Sessions...';}listview{lines:15;}"
 
-    sessions=$(tmux ls -F '#{session_name}: #{session_path} (#{session_windows} windows)' |
-      rofi -dmenu -i -theme-str "$r_override" -theme "$rofi_theme" | cut -d: -f1)
+    sessions=$(zellij list-sessions --no-formatting 2>/dev/null |
+      rofi -dmenu -i -theme-str "$r_override" -theme "$rofi_theme")
     if [[ $sessions ]]; then
-      ${terminalExec} tmux attach -t "$sessions"
+      ${terminalExec} zellij attach "$sessions"
     fi
     ;;
   wallpaper)
@@ -109,7 +109,7 @@ pkgs.writeShellScriptBin "launcher" ''
     echo "  drun         Launch application search mode"
     echo "  window       Switch between open windows"
     echo "  file         Browse and search files"
-    echo "  tmux         Search active tmux sessions"
+    echo "  zellij       Search active Zellij sessions"
     echo "  wallpaper    Search and set wallpapers"
     echo "  emoji        Search and insert emojis"
     echo "  games        Launch games menu"
