@@ -1,6 +1,7 @@
 { host, pkgs, ... }:
 let
-  inherit (import ../../../../../hosts/${host}/variables.nix) clock24h terminal theme;
+  inherit (import ../../../../../hosts/${host}/variables.nix) clock24h theme;
+  terminal = "kitty";
   palette = if theme == "gruvbox" then ''
 
           @define-color rosewater #d5c4a1;
