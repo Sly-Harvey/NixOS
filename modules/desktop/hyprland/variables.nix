@@ -18,16 +18,9 @@ let
     defaultWallpaper
     ;
 
-  terminalOpenExec =
-    if terminal == "wezterm" then "wezterm start --"
-    else terminal;
-  terminalCommandExec =
-    if terminal == "wezterm" then "wezterm start --"
-    else "${terminal} -e";
-  terminalRebuildExec =
-    if terminal == "wezterm" then "wezterm start --class rebuild -- rebuild"
-    else if terminal == "ghostty" then "ghostty --class=com.mitchellh.ghostty.rebuild -e rebuild"
-    else "${terminal} -e rebuild";
+  terminalOpenExec = terminal;
+  terminalCommandExec = "${terminal} -e";
+  terminalRebuildExec = "${terminal} --class rebuild -e rebuild";
 
   editorCommand =
     if builtins.elem editor [ "nixvim" "neovim" "nvchad" ] then "nvim"
