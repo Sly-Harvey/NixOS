@@ -1,12 +1,8 @@
 {
   inputs,
-  host,
   pkgs,
   ...
 }:
-let
-  terminal = "kitty";
-in
 {
   home-manager.sharedModules = [
     (_: {
