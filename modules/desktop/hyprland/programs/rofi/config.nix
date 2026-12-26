@@ -1,8 +1,8 @@
-{ terminal, lib, pkgs, ... }:
+{ lib, pkgs, ... }:
 {
-  # ---------- General setting ----------
+  # Kitty is the only supported terminal in this rice.
   modi = "drun,run,filebrowser,window";
-  terminal = "${lib.getExe pkgs.${terminal}}";
+  terminal = lib.getExe pkgs.kitty;
   case-sensitive = false;
   cycle = true;
   filter = "";
@@ -10,20 +10,15 @@
   normalize-match = true;
   show-icons = true;
   steal-focus = false;
-  # icon-theme = "Papirus-Dark";
-  # dpi = -1;
 
-  # ---------- Matching setting ----------
   matching = "normal";
   tokenize = true;
 
-  # ---------- SSH settings ----------
   ssh-client = "ssh";
   ssh-command = "{terminal} -e {ssh-client} {host} [-p {port}]";
   parse-hosts = true;
   parse-known-hosts = true;
 
-  # ---------- Drun settings ----------
   drun-categories = "";
   drun-match-fields = "name,generic,exec,categories,keywords";
   drun-display-format = "{name} [<span weight='light' size='small'><i>({generic})</i></span>]";
@@ -32,28 +27,19 @@
   drun-use-desktop-cache = false;
   drun-reload-desktop-cache = false;
 
-  # ---------- Run settings ----------
   run-command = "{cmd}";
   run-list-command = "";
   run-shell-command = "{terminal} -e {cmd}";
 
-  # ---------- Window switcher settings ----------
   window-match-fields = "title,class,role,name,desktop";
   window-command = "wmctrl -i -R {window}";
   window-format = "{w} - {c} - {t:0}";
   window-thumbnail = false;
 
-  # ---------- Combi settings ----------
-  # combi-modi = "window,run";
-  # combi-hide-mode-prefix = false;
-  # combi-display-format = "{mode} {text}";
-
-  # ---------- History and Sorting ----------
   disable-history = false;
   sorting-method = "normal";
   max-history-size = 25;
 
-  # ---------- Display setting ----------
   display-window = "Windows";
   display-windowcd = "Window CD";
   display-run = "Run";
@@ -63,17 +49,10 @@
   display-keys = "Keys";
   display-filebrowser = "Files";
 
-  # ---------- Misc setting ----------
-  # terminal = "rofi-sensible-terminal";
   sort = false;
   threads = 0;
   click-to-exit = true;
-  # ignored-prefixes = "";
-  # pid = "/run/user/1000/rofi.pid";
 
-  # ---------- File browser settings ----------
-
-  # ---------- Keybindings ----------
   kb-primary-paste = "Control+V,Shift+Insert";
   kb-secondary-paste = "Control+v,Insert";
   kb-clear-line = "Control+w";
