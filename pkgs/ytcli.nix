@@ -12,7 +12,7 @@
 python3Packages.buildPythonApplication {
   pname = "ytcli-tui";
   version = "1.0.0";
-  pyproject = true;
+  format = "pyproject";
 
   src = fetchPypi {
     pname = "ytcli-tui";
@@ -20,10 +20,10 @@ python3Packages.buildPythonApplication {
     hash = "sha256-LKNXu13+Pde5KjLVN2X7aTZlQL+GaTFZegsz2RJzqPM=";
   };
 
-  nativeBuildInputs = with python3Packages; [
-    setuptools
-    wheel
+  nativeBuildInputs = [
     makeWrapper
+    python3Packages.setuptools
+    python3Packages.wheel
   ];
 
   dependencies = with python3Packages; [
