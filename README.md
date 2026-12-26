@@ -56,10 +56,10 @@ Both tracked profiles use Hyprland, Kitty, Nixvim and Nemo. Their current defaul
 | Terminal | Kitty | Kitty |
 | Editor | Nixvim | Nixvim |
 | File manager | Nemo | Nemo |
-| GPU profile | NVIDIA | NVIDIA |
+| GPU profile | Optional | Optional |
 | Gaming module | Disabled | Enabled |
 | Bluetooth | Disabled | Enabled |
-| Battery support | Disabled | Enabled |
+| Battery support | Disabled | Optional |
 
 Host-specific values are stored in `hosts/<HOST>/variables.nix`. The available theme modules are Gruvbox, Catppuccin, Dracula and Rose Pine. The panel choices are Waybar, Noctalia and Wayle. Hyprland remains the only supported desktop; these options customise the same desktop rather than selecting another DE/WM.
 
