@@ -2,8 +2,10 @@
 {
   home-manager.sharedModules = [
     (_: {
+      # Kitty is the sole terminal emulator used by every host.
       programs.kitty = {
         enable = true;
+        package = pkgs.kitty;
         font = {
           size = 12.0;
           name = "monospace";
