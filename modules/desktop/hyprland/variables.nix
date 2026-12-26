@@ -18,9 +18,16 @@ let
     defaultWallpaper
     ;
 
-  terminalExec =
+  terminalOpenExec =
+    if terminal == "wezterm" then "wezterm start --"
+    else terminal;
+  terminalCommandExec =
     if terminal == "wezterm" then "wezterm start --"
     else "${terminal} -e";
+  terminalRebuildExec =
+    if terminal == "wezterm" then "wezterm start --class rebuild -- rebuild"
+    else if terminal == "ghostty" then "ghostty --class=com.mitchellh.ghostty.rebuild -e rebuild"
+    else "${terminal} -e rebuild";
   terminalClassExec =
     if terminal == "wezterm" then "wezterm start --class"
     else "${terminal} --class";
@@ -82,9 +89,9 @@ in
             launcher = "${getExe launcher}"
             bar = "${if bar == "wayle" then "wayle shell" else bar}"
             term = "${terminal}"
-            termExec = "${terminalExec}"
-            termClassExec = "${terminalClassExec}"
-            termExecFlag = "${terminalExecFlag}"
+            termExec = "${terminalOpenExec}"
+            termCommandExec = "${terminalCommandExec}"
+            termRebuildExec = "${terminalRebuildExec}"
             editor = "${editorCommand}"
             browser = "${browser}"
             fileManager = "${fileManager}"
