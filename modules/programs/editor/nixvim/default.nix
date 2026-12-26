@@ -5,7 +5,7 @@
   ...
 }:
 let
-  inherit (import ../../../../hosts/${host}/variables.nix) terminal;
+  terminal = "kitty";
 in
 {
   home-manager.sharedModules = [
@@ -18,7 +18,7 @@ in
           name = "Neovim wrapper";
           genericName = "Text Editor";
           comment = "Edit text files";
-          exec = "${pkgs.${terminal}}/bin/${terminal} --class \"nvim-wrapper\" -e nvim %F";
+          exec = "${pkgs.kitty}/bin/kitty --class nvim-wrapper -e nvim %F";
           icon = "nvim";
           mimeType = [
             "text/plain"
