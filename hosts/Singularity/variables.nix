@@ -1,7 +1,6 @@
 {
   username = "nikituch";
 
-
   # Theme & Appearance
   theme = "catppuccin"; # gruvbox, catppuccin, dracula, rose-pine
   bar = "noctalia"; # waybar, noctalia, wayle
@@ -20,8 +19,8 @@
   # Hardware
   hostname = "Singularity";
   videoDriver = "nvidia"; # nvidia, amdgpu, intel, nvk
-  bluetoothSupport = false; # Whether your motherboard supports bluetooth
-  batterySupport = false; # Whether device has a battery (laptop)
+  bluetoothSupport = true; # Enable Bluetooth on this laptop
+  batterySupport = true; # This host is a laptop
 
   # Localization
   timezone = "Europe/Prague";
