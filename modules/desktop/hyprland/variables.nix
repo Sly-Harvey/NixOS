@@ -9,7 +9,6 @@ let
   inherit (import ../../../hosts/${host}/variables.nix)
     bar
     browser
-    terminal
     editor
     fileManager
     kbdLayout
@@ -18,6 +17,8 @@ let
     defaultWallpaper
     ;
 
+  # Kitty is the only supported terminal in this rice.
+  terminal = "kitty";
   terminalOpenExec = terminal;
   terminalCommandExec = terminal;
   terminalRebuildExec = "${terminal} --class rebuild rebuild";
