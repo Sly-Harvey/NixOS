@@ -19,7 +19,7 @@
   environment.systemPackages = with pkgs; [
     lutris
     heroic
-    stable.bottles
+    protonup-qt
     ryubing
 
     steam-run
