@@ -10,7 +10,7 @@
   hyprlockWallpaper = "kurzgesagt-galaxies.webp";
 
   # Default Applications
-  editor = "nixvim"; # nixvim, zed, vscode, helix, doom-emacs, nvchad, neovim
+  editor = "nixvim"; # nixvim, zed, vscode, helix, doom-emacs, nvchad
   browser = "zen-beta"; # librewolf, zen-beta, firefox, floorp
   fileManager = "nemo"; # nemo, thunar, superfile, yazi, lf
   shell = "zsh"; # bash, zsh
