@@ -80,7 +80,7 @@ The active host configuration is selected with `nixos-rebuild --flake .#<HOST>`.
 | Theme | Gruvbox | Catppuccin |
 | Bar | Waybar | Noctalia |
 | Browser | LibreWolf | Zen Browser Beta |
-| Terminal | WezTerm | WezTerm |
+| Terminal | Kitty | Kitty |
 | Editor | Nixvim | Nixvim |
 | File manager | Nemo | Nemo |
 | GPU driver | NVIDIA | NVIDIA |
@@ -95,7 +95,7 @@ The host-specific choices live in `hosts/<HOST>/variables.nix`. Machine-specific
 | `desktop` | `hyprland`, `i3`, `gnome`, `plasma6` |
 | `theme` | `gruvbox`, `catppuccin`, `dracula`, `rose-pine` |
 | `bar` (Hyprland) | `waybar`, `noctalia`, `wayle` |
-| `terminal` | `wezterm` (default), `ghostty`, `kitty`, `alacritty` |
+| `terminal` | `kitty` (only supported terminal) |
 | `editor` | `nixvim`, `neovim`, `nvchad`, `zed`, `vscode`, `helix`, `doom-emacs` |
 | `browser` | `librewolf`, `zen-beta`, `firefox`, `floorp` |
 | `fileManager` | `nemo`, `thunar`, `superfile`, `yazi`, `lf` |
