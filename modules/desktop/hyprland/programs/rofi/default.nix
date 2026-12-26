@@ -1,6 +1,7 @@
 {
   pkgs,
   lib,
+  host,
   ...
 }:
 let
