@@ -15,9 +15,10 @@ python3Packages.buildPythonApplication {
   format = "pyproject";
 
   src = fetchPypi {
-    pname = "ytcli-tui";
+    # PyPI normalizes this distribution's archive name with underscores.
+    pname = "ytcli_tui";
     version = "1.0.0";
-    hash = "sha256-LKNXu13+Pde5KjLVN2X7aTZlQL+GaTFZegsz2RJzqPM=";
+    hash = "sha256-j73O/8diqcPmoCIYYfFHF1Un9UHsp0ixawaYfwGHuSE=";
   };
 
   nativeBuildInputs = [
