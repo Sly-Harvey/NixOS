@@ -28,10 +28,6 @@ let
     if terminal == "wezterm" then "wezterm start --class rebuild -- rebuild"
     else if terminal == "ghostty" then "ghostty --class=com.mitchellh.ghostty.rebuild -e rebuild"
     else "${terminal} -e rebuild";
-  terminalClassExec =
-    if terminal == "wezterm" then "wezterm start --class"
-    else "${terminal} --class";
-  terminalExecFlag = if terminal == "wezterm" then "--" else "-e";
 
   editorCommand =
     if builtins.elem editor [ "nixvim" "neovim" "nvchad" ] then "nvim"
