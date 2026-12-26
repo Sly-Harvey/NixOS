@@ -6,7 +6,7 @@
   ...
 }:
 let
-  inherit (import ../../hosts/${host}/variables.nix) terminal;
+  terminal = "kitty";
 in
 let
   # Define your custom args once
