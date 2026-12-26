@@ -8,28 +8,26 @@ let
   inherit (import ../../hosts/${host}/variables.nix)
     username
     editor
-    terminal
     browser
     shell
     ;
 in
 {
   imports = [ inputs.home-manager.nixosModules.home-manager ];
-  programs.dconf.enable = true; # Enable dconf for home-manager
+  programs.dconf.enable = true;
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
     overwriteBackup = true;
     backupFileExtension = "backup";
     users.${username} = {
-      # Let Home Manager install and manage itself.
       programs.home-manager.enable = true;
       xdg.enable = true;
 
       home = {
         username = "${username}";
         homeDirectory = "/home/${username}";
-        stateVersion = "26.05"; # Do not change!
+        stateVersion = "26.05";
         sessionVariables = {
           EDITOR =
             if (editor == "nixvim" || editor == "neovim" || editor == "nvchad") then
@@ -39,7 +37,7 @@ in
             else
               "nano";
           BROWSER = "${browser}";
-          TERMINAL = "${terminal}";
+          TERMINAL = "kitty";
         };
       };
     };
@@ -49,7 +47,7 @@ in
     users.${username} = {
       isNormalUser = true;
       extraGroups = [
-        "wheel" # sudo access
+        "wheel"
         "input"
         "networkmanager"
         "video"
@@ -61,7 +59,7 @@ in
         "adbusers"
         "lp"
         "scanner"
-        "vboxusers" # Virtual Box
+        "vboxusers"
       ];
       shell = pkgs.${shell};
       ignoreShellProgramCheck = true;
