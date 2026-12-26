@@ -5,7 +5,7 @@
   ...
 }:
 let
-  terminalExec = "${terminal} -e";
+  terminalExec = terminal;
   wallpaperDir = "${../themes/wallpapers}";
   wallpaperThumbs =
     pkgs.runCommand "wallpaper-thumbnails"
