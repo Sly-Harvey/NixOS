@@ -70,8 +70,8 @@ hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(editor))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("spotify"))
 hl.bind(mainMod .. " + SHIFT + Y", hl.dsp.exec_cmd("youtube-music"))
-hl.bind("CONTROL + ALT + DELETE", hl.dsp.exec_cmd(termExec .. " btop")) -- System Monitor
-hl.bind("CONTROL + ALT + M", hl.dsp.exec_cmd(termExec .. " microfetch")) -- System Fetch
+hl.bind("CONTROL + ALT + DELETE", hl.dsp.exec_cmd(termCommandExec .. " btop")) -- System Monitor
+hl.bind("CONTROL + ALT + M", hl.dsp.exec_cmd(termCommandExec .. " microfetch")) -- System Fetch
 hl.bind(mainMod .. " + CTRL + C", hl.dsp.exec_cmd("hyprpicker --autocopy --format=hex")) -- Colour Picker
 
 -- Window manager
@@ -79,7 +79,7 @@ hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(launcher .. " drun")) -- launch deskt
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(keyboardswitch)) -- cycle keyboard layouts
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(launcher .. " wallpaper")) -- launch wallpaper switcher
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(launcher .. " emoji")) -- launch emoji picker
-hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd(launcher .. " tmux")) -- launch tmux sessions
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd(launcher .. " zellij")) -- launch tmux sessions
 hl.bind(mainMod .. " + G", hl.dsp.exec_cmd(launcher .. " games")) -- game launcher
 -- hl.bind(mainMod .. " + tab", hl.dsp.exec_cmd(launcher .. " window")) # switch between desktop applications
 -- hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(launcher .. " file")) # brrwse system files
@@ -139,7 +139,7 @@ hl.bind(mainMod .. " + CTRL + mouse:275", hl.dsp.window.move({ workspace = "6", 
 hl.bind(mainMod .. " + CTRL + ALT + mouse:275", hl.dsp.window.move({ workspace = "7", follow = false }))
 
 -- Rebuild NixOS with a KeyBind
-hl.bind(mainMod .. " + U", hl.dsp.exec_cmd(termClassExec .. " rebuild " .. termExecFlag .. " rebuild"))
+hl.bind(mainMod .. " + U", hl.dsp.exec_cmd(termRebuildExec))
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
