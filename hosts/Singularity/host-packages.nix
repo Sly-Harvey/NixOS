@@ -10,9 +10,7 @@
 
     # All-in-one front-end for emulators
     (retroarch.withCores (cores: with cores; [
-      # citra # Nintendo - 3DS
       dolphin # Nintendo - GameCube / Wii
-      # fbneo # Arcade
       flycast # Sega - Dreamcast / Naomi
       genesis-plus-gx # Sega - Master System / Game Gear / Mega Drive / CD
       mame # Arcade
