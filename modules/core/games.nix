@@ -20,6 +20,7 @@
     lutris
     heroic
     protonup-qt
+    inputs.cordial.packages.${pkgs.stdenv.hostPlatform.system}.default
     ryubing
 
     steam-run
