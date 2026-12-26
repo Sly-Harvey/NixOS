@@ -86,7 +86,7 @@ The active host configuration is selected with `nixos-rebuild --flake .#<HOST>`.
 | GPU driver | NVIDIA | NVIDIA |
 | Gaming module | Disabled | Enabled |
 
-The host-specific choices live in `hosts/<HOST>/variables.nix`. Machine-specific hardware settings live in `hosts/<HOST>/hardware-configuration.nix`.
+The host-specific choices live in `hosts/<HOST>/variables.nix`. Each host has a `hardware-configuration.nix` file. The tracked files are neutral placeholders only; the installer replaces the selected host's file with output from `nixos-generate-config` on the target machine. Never copy hardware configuration between machines or deploy a placeholder directly.
 
 ### Available selections
 
@@ -124,7 +124,7 @@ cd NixOS-dotfiles
 ./install.sh
 ```
 
-The installer stages the configuration in `/nixos`, asks you to select a host and GPU driver, sets the host username, offers to edit `variables.nix`, generates the machine's hardware configuration and runs a NixOS rebuild. After setup, ownership of `/nixos` is returned to the installed user so the flake can be edited and updated without running Git or Nix Flake commands as root. Read the prompts carefully before accepting changes.
+The installer keeps the Git checkout in `~/rice` and deploys a copy to `/etc/nixos`. It asks you to select or create a host, choose a GPU driver, sets the host username, offers to edit `variables.nix`, and always generates fresh hardware configuration from the machine currently running the installer. It does not reuse `/etc/nixos/hardware-configuration.nix`, because that file may be stale or belong to another installation. It then runs a NixOS rebuild. After setup, ownership of `/nixos` is returned to the installed user so the flake can be edited and updated without running Git or Nix Flake commands as root. Read the prompts carefully before accepting changes.
 
 ### From the NixOS live ISO
 
@@ -134,7 +134,7 @@ Boot the NixOS live ISO, connect to the network, obtain this repository, then ru
 sudo ./install.sh
 ```
 
-The live installer asks you to choose a host, username, password, GPU driver, partitioning method and filesystem options. It can configure LUKS encryption.
+The live installer asks you to choose a host, username, password, GPU driver, partitioning method and filesystem options. It generates hardware configuration from the mounted target system after partitioning and mounting, then installs that host. It can configure LUKS encryption.
 
 > **Data-loss warning:** the live installer formats the EFI and root partitions you select. Manual partitioning can also format a selected home partition. Back up important files and verify every device and partition selection before continuing.
 
