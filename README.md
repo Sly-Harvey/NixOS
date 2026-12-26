@@ -7,7 +7,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-f5a97f?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="MIT License" /></a>
 </p>
 
-A modular, flake-based NixOS configuration with Home Manager. Hyprland is the primary desktop, with additional configurations for i3, GNOME and KDE Plasma.
+A modular, flake-based NixOS configuration with Home Manager, built around Hyprland as its only desktop environment.
 
 This repository is a personal fork of [Sly-Harvey/NixOS](https://github.com/Sly-Harvey/NixOS). It is actively customised and should be treated as a personal configuration rather than a universal NixOS installer.
 
@@ -36,7 +36,6 @@ This repository is a personal fork of [Sly-Harvey/NixOS](https://github.com/Sly-
 - Nix Flakes with the Nixpkgs unstable channel
 - Home Manager user configuration
 - Hyprland with Lua-based configuration and searchable shortcut help
-- Optional i3, GNOME and KDE Plasma sessions
 - Waybar, Noctalia and Wayle bar choices for Hyprland
 - Gruvbox, Catppuccin, Dracula and Rose Pine theme modules
 - Per-host browser, terminal, editor, file manager and GPU-driver selection
@@ -57,7 +56,7 @@ This repository is a personal fork of [Sly-Harvey/NixOS](https://github.com/Sly-
 │   └── Singularity/      # Second host configuration
 ├── modules/
 │   ├── core/             # Boot, users, networking, services and system settings
-│   ├── desktop/          # Hyprland, i3, GNOME and Plasma
+│   ├── desktop/          # Hyprland
 │   ├── hardware/         # GPU and storage modules
 │   ├── programs/         # Browsers, terminals, editors and applications
 │   ├── scripts/          # System and desktop helper commands
@@ -92,7 +91,6 @@ The host-specific choices live in `hosts/<HOST>/variables.nix`. Machine-specific
 
 | Variable | Supported values |
 | --- | --- |
-| `desktop` | `hyprland`, `i3`, `gnome`, `plasma6` |
 | `theme` | `gruvbox`, `catppuccin`, `dracula`, `rose-pine` |
 | `bar` (Hyprland) | `waybar`, `noctalia`, `wayle` |
 | `terminal` | `kitty` (only supported terminal) |
@@ -102,7 +100,7 @@ The host-specific choices live in `hosts/<HOST>/variables.nix`. Machine-specific
 | `shell` | `bash`, `zsh` |
 | `videoDriver` | `nvidia`, `amdgpu`, `intel` |
 
-Not every visual detail is theme-aware in every desktop environment. Hyprland is the most actively maintained desktop configuration; review the selected desktop module before switching environments.
+Hyprland is the only supported desktop environment. Host profiles customise its theme, bar, applications and hardware settings.
 
 ## Requirements and hardware notes
 

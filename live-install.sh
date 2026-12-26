@@ -381,7 +381,7 @@ fi
 # Edit variables.nix
 if [ "$editor" != "none" ]; then
   info "Opening variables.nix in $editor for customization..."
-  echo "Edit desktop, editor, browser, hostname, etc."
+  echo "Edit theme, bar, editor, browser, hostname, etc."
   echo "Save and exit when done (e.g., :wq for vim & vi, Ctrl+O then Ctrl+X for nano)."
   read -p "Press Enter to continue..."
   $editor "./hosts/$selected_host/variables.nix" || {

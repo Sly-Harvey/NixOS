@@ -1,8 +1,6 @@
 {
   username = "nikituch";
 
-  # Desktop Environment
-  desktop = "hyprland"; # hyprland, i3, gnome, plasma6
 
   # Theme & Appearance
   theme = "catppuccin"; # gruvbox, catppuccin, dracula, rose-pine
