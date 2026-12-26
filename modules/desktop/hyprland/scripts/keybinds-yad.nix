@@ -29,7 +29,7 @@ pkgs.writeShellScriptBin "keybinds-show" ''
     "SUPER + CTRL + K" "Show this keybinding list" "keybinds-show" \
     "SUPER + SHIFT + W" "Choose wallpaper" "launcher wallpaper" \
     "SUPER + Z" "Open emoji picker" "launcher emoji" \
-    "SUPER + SHIFT + T" "Choose tmux session" "launcher tmux" \
+    "SUPER + SHIFT + T" "Choose Zellij session" "launcher zellij" \
     "SUPER + G" "Open games launcher (when gaming is enabled)" "launcher games" \
     "SUPER + M" "Open music launcher" "rofimusic" \
     "SUPER + SHIFT + S" "Launch Spotify (if installed)" "spotify" \
