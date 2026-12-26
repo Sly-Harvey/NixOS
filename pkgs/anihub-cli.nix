@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   makeWrapper,
+  autoPatchelfHook,
   mpv,
   cacert,
 }:
@@ -18,7 +19,11 @@ stdenv.mkDerivation {
 
   dontUnpack = true;
   dontBuild = true;
-  nativeBuildInputs = [ makeWrapper ];
+  nativeBuildInputs = [
+    autoPatchelfHook
+    makeWrapper
+  ];
+  buildInputs = [ stdenv.cc.cc.lib ];
 
   installPhase = ''
     runHook preInstall
