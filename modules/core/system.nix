@@ -21,6 +21,52 @@ in
   imports = [ inputs.nix-index-database.nixosModules.nix-index ];
   programs = {
     nix-index-database.comma.enable = true;
+    nix-ld = {
+      enable = true;
+      libraries = with pkgs; [
+        # C/C++ runtime and common compression / crypto libraries
+        stdenv.cc.cc
+        zlib
+        zstd
+        openssl
+        curl
+        expat
+        libxml2
+        icu
+
+        # Common desktop / GUI runtime libraries
+        glib
+        gtk3
+        cairo
+        pango
+        gdk-pixbuf
+        fontconfig
+        freetype
+        dbus
+        nss
+        nspr
+        libnotify
+        libpulseaudio
+        alsa-lib
+
+        # Graphics and X11 / Wayland interoperability
+        libGL
+        libglvnd
+        mesa
+        libdrm
+        libxkbcommon
+        xorg.libX11
+        xorg.libXcursor
+        xorg.libXdamage
+        xorg.libXext
+        xorg.libXfixes
+        xorg.libXi
+        xorg.libXrandr
+        xorg.libXrender
+        xorg.libXtst
+        xorg.libxcb
+      ];
+    };
     gnupg.agent = {
       enable = true;
       enableSSHSupport = true;
