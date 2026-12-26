@@ -31,6 +31,8 @@
     gh # Github Authentication Client
     libjxl # Support for JXL Images
     microfetch # Small fetch (Blazingly fast)
+    ytcli # YouTube TUI player
+    anihub-cli # AniHub anime TUI client
     nix-prefetch-scripts # Find Hashes/Revisions of Nix Packages
     ripgrep # Improved Grep
     tldr # Improved Man

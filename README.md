@@ -41,6 +41,7 @@ This repository is a personal fork of [Sly-Harvey/NixOS](https://github.com/Sly-
 - Per-host browser, terminal, editor, file manager and GPU-driver selection
 - NVIDIA, AMDGPU and Intel graphics configurations
 - GRUB for UEFI boot
+- Terminal media clients: ytcli for YouTube and AniHub CLI for Ukrainian-dubbed anime
 - Optional gaming, media, virtualisation and storage modules
 - Development shell templates under `dev-shells/`
 - Interactive installers for an existing NixOS system and the NixOS live ISO
