@@ -56,7 +56,7 @@ pkgs.writeShellScriptBin "launcher" ''
     rofi -show filebrowser -theme-str "$r_override" -theme "$rofi_theme"
     ;;
   zellij)
-    rofi_theme="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/launchers/type-4/style-4.rasi"
+    rofi_theme="''${XDG_CONFIG_HOME:-$HOME/.config}/rofi/launchers/type-4/style-4.rasi"
     r_override="entry{placeholder:'Search Zellij Sessions...';}listview{lines:15;}"
 
     sessions=$(zellij list-sessions --no-formatting 2>/dev/null |
