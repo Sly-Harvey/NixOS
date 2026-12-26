@@ -5,7 +5,7 @@
   ...
 }:
 let
-  terminalExec = if terminal == "wezterm" then "wezterm start --" else "${terminal} -e";
+  terminalExec = "${terminal} -e";
   wallpaperDir = "${../themes/wallpapers}";
   wallpaperThumbs =
     pkgs.runCommand "wallpaper-thumbnails"
