@@ -31,7 +31,7 @@ in
     ./hardware/video/${vars.videoDriver}.nix # Enable gpu drivers defined in variables.nix
     ./desktop/${vars.desktop} # Set window manager defined in variables.nix
     ./programs/browser/${vars.browser} # Set browser defined in variables.nix
-    ./programs/terminal/${vars.terminal} # Set terminal defined in variables.nix
+    ./programs/terminal/kitty # Kitty is the only supported terminal
     ./programs/editor/${vars.editor} # Set editor defined in variables.nix
     ./programs/file-manager/${vars.fileManager} # Graphical file manager
     ./programs/cli/tmux
