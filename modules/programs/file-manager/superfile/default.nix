@@ -1,8 +1,8 @@
-{ host, ... }:
+{ host, pkgs, ... }:
 let
   vars = import ../../../../hosts/${host}/variables.nix;
   theme = vars.theme;
-  terminal = vars.terminal;
+  terminal = "${pkgs.kitty}/bin/kitty";
 in
 {
   home-manager.sharedModules = [
