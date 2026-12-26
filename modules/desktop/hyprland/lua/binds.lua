@@ -79,7 +79,7 @@ hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(launcher .. " drun")) -- launch deskt
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(keyboardswitch)) -- cycle keyboard layouts
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(launcher .. " wallpaper")) -- launch wallpaper switcher
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(launcher .. " emoji")) -- launch emoji picker
-hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd(launcher .. " zellij")) -- launch tmux sessions
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd(launcher .. " zellij")) -- launch Zellij sessions
 hl.bind(mainMod .. " + G", hl.dsp.exec_cmd(launcher .. " games")) -- game launcher
 -- hl.bind(mainMod .. " + tab", hl.dsp.exec_cmd(launcher .. " window")) # switch between desktop applications
 -- hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(launcher .. " file")) # brrwse system files
