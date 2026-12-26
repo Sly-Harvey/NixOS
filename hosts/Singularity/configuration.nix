@@ -35,9 +35,9 @@ in
     # Optional
     ../../modules/hardware/drives # Automatically mount extra external/internal drives
     ../../modules/hardware/video/${vars.videoDriver}.nix # Enable gpu drivers defined in variables.nix
-    ../../modules/desktop/${vars.desktop} # Set window manager defined in variables.nix
+    ../../modules/desktop/hyprland # Set window manager defined in variables.nix
     ../../modules/programs/browser/${vars.browser} # Set browser defined in variables.nix
-    ../../modules/programs/terminal/${vars.terminal} # Set terminal defined in variables.nix
+    ../../modules/programs/terminal/kitty # Set terminal defined in variables.nix
     ../../modules/programs/editor/${vars.editor} # Set editor defined in variables.nix
     ../../modules/programs/file-manager/${vars.fileManager} # Graphical file manager
     ../../modules/programs/cli/tmux

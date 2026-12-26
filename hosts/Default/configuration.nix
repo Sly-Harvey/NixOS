@@ -35,9 +35,9 @@ in
     # Optional
     # ../../modules/hardware/drives # My personal drives
     ../../modules/hardware/video/${vars.videoDriver}.nix
-    ../../modules/desktop/${vars.desktop}
+    ../../modules/desktop/hyprland
     ../../modules/programs/browser/${vars.browser}
-    ../../modules/programs/terminal/${vars.terminal}
+    ../../modules/programs/terminal/kitty
     ../../modules/programs/editor/${vars.editor}
     ../../modules/programs/file-manager/${vars.fileManager}
     ../../modules/programs/cli/tmux
