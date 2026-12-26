@@ -828,14 +828,14 @@
         "nix-flatpak": "nix-flatpak",
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-stable": "nixpkgs",
         "nixvim": "nixvim",
         "noctalia": "noctalia",
         "nvchad4nix": "nvchad4nix",
         "plasma-manager": "plasma-manager",
         "spicetify-nix": "spicetify-nix",
         "thunderbird-catppuccin": "thunderbird-catppuccin",
-        "zen-browser": "zen-browser"
+        "zen-browser": "zen-browser",
+        "nixpkgs-unstable": "nixpkgs"
       }
     },
     "spicetify-nix": {
